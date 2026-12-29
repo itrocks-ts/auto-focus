@@ -25,16 +25,9 @@ npm i @itrocks/auto-focus
 
 `@itrocks/auto-focus` exports a single helper function `autoFocus`.
 
-You give it a reference to a `HTMLFormElement`; it will look for the
-first eligible input inside that form and move the browser focus to it.
-
-An input is considered eligible when:
-
-- it is an `input`, `select` or `textarea` element,
-- it is **not** of type `submit`,
-- it does **not** have the `readonly` attribute,
-- it is visible (`display` is not `none` and `visibility` is not
-  `hidden`).
+Pass a form to `autoFocus` to focus the [first eligible field](#behaviour) in document order.
+For example, a `<div contenteditable="true">` before a text input receives focus first.
+If the input comes first, it receives focus instead.
 
 ### Minimal example
 
@@ -81,20 +74,14 @@ form.
 
 #### Parameters
 
-- `element: HTMLFormElement` – the form whose fields should be
-  inspected. All descendants matching `input`, `select` and `textarea`
-  are considered.
+- `element: HTMLFormElement` – the form whose fields should be inspected.
 
 #### Behaviour
 
-1. The helper lists all `input`, `select` and `textarea` elements in
-   document order within the provided form.
-2. It filters out elements that:
-   - are of type `submit`,
-   - have a `readonly` attribute,
-   - are hidden via CSS (`display: none` or `visibility: hidden`).
-3. If at least one eligible element remains, it calls `.focus()` on the
-   first one.
+1. The helper checks descendants matching `[contenteditable="true"]`, `input`, `select` or `textarea` in document order.
+2. It skips submit inputs, fields with a `readonly` attribute and fields hidden by
+   `display: none` or `visibility: hidden`.
+3. It calls `.focus()` on the first remaining field.
 
 If no eligible element is found, nothing happens.
 

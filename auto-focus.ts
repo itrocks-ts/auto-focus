@@ -1,19 +1,15 @@
 
-type AnyHTMLInputElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-
 export function autoFocus(element: HTMLFormElement)
 {
 	if (element.dataset.autoFocus === 'off') return
-	const inputs = Array.from(element.querySelectorAll<AnyHTMLInputElement>('input, select, textarea'))
-		.filter(
-			input => {
-				const style = getComputedStyle(input)
-				return (input.type !== 'submit')
-					&& !input.hasAttribute('readonly')
-					&& (style.display !== 'none') && (style.visibility !== 'hidden')
-			}
-		)
-	if (inputs.length) {
-		inputs[0].focus()
+
+	const fields = element.querySelectorAll<HTMLElement>('[contenteditable="true"], input, select, textarea')
+	for (const field of fields) {
+		if (field.matches('[readonly], input[type="submit"]')) continue
+		const style = getComputedStyle(field)
+		if ((style.display === 'none') || (style.visibility === 'hidden')) continue
+
+		field.focus()
+		return
 	}
 }
